@@ -1,0 +1,78 @@
+/* site-craft · tokens.css
+   Ponto de partida. Troque os valores marcados com TROCAR pelos do DESIGN.md do projeto.
+   Toda cor e toda fonte do site saem daqui. */
+
+:root {
+  /* Cor (OKLCH). Neutros levemente tingidos na direção do acento. */
+  --hue: 250;                                         /* TROCAR: matiz do acento */
+  --bg: oklch(0.985 0.006 var(--hue));                /* TROCAR */
+  --surface: oklch(0.955 0.010 var(--hue));           /* TROCAR */
+  --ink: oklch(0.22 0.020 var(--hue));                /* TROCAR */
+  --ink-soft: oklch(0.45 0.020 var(--hue));           /* TROCAR: conferir 4.5:1 */
+  --line: oklch(0.88 0.012 var(--hue));
+  --accent: oklch(0.55 0.150 var(--hue));             /* TROCAR */
+  --accent-ink: oklch(0.99 0.005 var(--hue));         /* conferir 4.5:1 sobre --accent */
+  --accent-soft: color-mix(in oklch, var(--accent) 12%, var(--bg));
+  --accent-strong: color-mix(in oklch, var(--accent) 82%, black);
+  --danger: oklch(0.55 0.18 27);
+  --ok: oklch(0.55 0.13 150);
+  --focus: var(--accent);
+
+  /* Tipografia */
+  --font-display: "TROCAR Display", Georgia, serif;
+  --font-text: "TROCAR Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --text-xs: 0.875rem;                                /* 14px: apoio, legenda */
+  --text-sm: 1rem;                                    /* 16px: corpo mínimo */
+  --text-md: 1.125rem;                                /* 18px: corpo de leitura */
+  --text-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  --text-2xl: clamp(2.25rem, 1.6rem + 3vw, 4rem);
+  --text-hero: clamp(2.5rem, 1.6rem + 4.5vw, 5.25rem);
+
+  --leading-tight: 1.08;
+  --leading-snug: 1.3;
+  --leading-body: 1.6;
+  --tracking-display: -0.02em;
+  --measure: 65ch;
+
+  /* Espaço (base 4px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-y: clamp(var(--space-8), 4rem + 4vw, var(--space-10));
+
+  /* Layout */
+  --container: 1240px;
+  --gutter: clamp(1.25rem, 0.75rem + 2vw, 2.5rem);
+  --nav-h: 64px;
+
+  /* Raios por nível (externo = interno + padding) */
+  --radius-control: 10px;
+  --radius-card: 18px;
+  --radius-pill: 999px;
+
+  /* Sombra: só no que flutua */
+  --shadow-float:
+    0 1px 2px oklch(0.2 0.02 var(--hue) / 0.06),
+    0 8px 24px oklch(0.2 0.02 var(--hue) / 0.10);
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 140ms;
+  --dur-small: 180ms;
+  --dur-medium: 260ms;
+  --dur-large: 400ms;
+
+  color-scheme: light;
+}
