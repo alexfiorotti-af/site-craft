@@ -63,7 +63,9 @@ Registre no `DESIGN.md` um valor de 1 a 10 para cada um, com o motivo:
 | **Movimento** | só feedback de toque e foco | + uma entrada orquestrada do hero, hover discreto | + um momento de rolagem coreografado |
 | **Densidade** | muito respiro, pouco por tela | equilíbrio | informação compacta (tabelas, painéis) |
 
-Pontos de partida: negócio local e saúde = variação 3–5, movimento 2–4, densidade 3–5. Portfólio e moda = variação 6–8. Painel = variação 1–3, movimento 1–2, densidade 6–8. Tecnologia/IA = movimento até 6.
+**Pelo menos um ajuste num extremo (≤ 2 ou ≥ 8).** Os três no meio produzem o site médio, e sites médios de um mesmo estúdio ficam todos iguais. Exemplos: clínica com densidade 2 (uma ideia gigante por tela); salão com variação 8 (mosaico editorial); reforma com movimento 8 (sequência de quadros da obra) e variação 3; painel com densidade 8 e movimento 1.
+
+Não repita o trio de ajustes do site anterior do estúdio (ver `12-variacao.md`).
 
 ## 6. O teste do "qualquer um"
 

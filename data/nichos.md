@@ -1,6 +1,8 @@
 # Nichos
 
-Ponto de partida por tipo de negócio. **Não é template**: é para não começar do zero nem cair no clichê. A coluna "Clichês" vira a lista do que não fazer; a "Direção" é o segundo instinto, não o primeiro.
+Ponto de partida por tipo de negócio. **Não é template**: é para não começar do zero nem cair no clichê. A coluna "Clichês" vira a lista do que não fazer; a "Direção" é **uma** rota possível, não a resposta.
+
+A coluna "Seções típicas" diz **o que** o visitante precisa encontrar, não a ordem nem a forma: junte, reordene e troque a mecânica (`references/12-variacao.md`). Se o último site do mesmo nicho usou a rota da coluna "Direção", esta é justamente a rota a evitar.
 
 Legenda do trabalho: orçar · agendar · visitar · comprar · contratar estúdio · assinar · inscrever (ver `references/01-direcao.md` § 2).
 

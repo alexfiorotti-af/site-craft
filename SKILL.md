@@ -38,7 +38,7 @@ Site que já existe **não** é redesenhado por conta própria: qualquer outra m
 
 ### 0. Ler antes de perguntar
 
-Procure, nesta ordem: `DESIGN.md` na raiz (se existir, ele manda e o passo 3 vira só confirmação); arquivos de marca do cliente (logo, cores, fontes, manual); o que o projeto já usa (`package.json`, config do Tailwind, `:root`, fontes carregadas); fotos e materiais na pasta. Anote o que encontrou em uma linha antes de seguir.
+Procure, nesta ordem: `DESIGN.md` na raiz (se existir, ele manda e o passo 3 vira só confirmação); arquivos de marca do cliente (logo, cores, fontes, manual); o que o projeto já usa (`package.json`, config do Tailwind, `:root`, fontes carregadas); fotos e materiais na pasta; e o **registro de portfólio** do estúdio (`PORTFOLIO.md`, onde a camada de marca indicar), com o DNA dos últimos sites. Anote o que encontrou em uma linha antes de seguir.
 
 ### 1. Brief em uma mensagem
 
@@ -60,6 +60,7 @@ Leia `references/01-direcao.md` e a linha do nicho em `data/nichos.md`. Decida:
 - **Seções** na ordem do nicho, não numa ordem padrão (`references/04-layout.md`).
 - **Assinatura**: a única coisa que o visitante vai lembrar, feita com o material mais forte que o cliente tem. Aparece na primeira tela.
 - **Lista de clichês do nicho** que ficam proibidos neste projeto.
+- **Distância**: leia `references/12-variacao.md`. O site novo difere dos últimos 5 do portfólio em pelo menos 3 de 6 eixos (hero, tipografia, fundo, mecânica de destaque, ritmo, assinatura); hero e família de títulos nunca repetem o site anterior. Em negócio local, olhe 3 a 5 concorrentes da cidade e fuja do padrão deles.
 
 ### 3. Direção visual
 
@@ -68,9 +69,9 @@ Leia `references/02-tipografia.md` e `references/03-cor.md`. Defina um mini sist
 - 4 a 6 cores nomeadas (fundo tingido, tinta, tinta suave, linha, um acento, um estado de alerta);
 - 1 ou 2 famílias tipográficas com papéis claros (`data/fontes.md`);
 - escala de espaço (base 4px), raios por nível, sombras só no que flutua;
-- os 3 ajustes: **variação** de layout (1 a 10), **intensidade de movimento** (1 a 10) e **densidade** (1 a 10), com o valor escolhido e o porquê.
+- os 3 ajustes: **variação** de layout (1 a 10), **intensidade de movimento** (1 a 10) e **densidade** (1 a 10), com o valor escolhido e o porquê. **Pelo menos um ajuste fica num extremo (≤ 2 ou ≥ 8)**: tudo no meio é a receita do site igual aos outros.
 
-Antes de codar, revise o plano: se alguma parte sairia igual para qualquer outro cliente do mesmo nicho, troque essa parte e diga o que mudou. Mostre o plano (bloco **Escolhas**, abaixo) e siga; não espere aprovação, a menos que o usuário tenha pedido para aprovar antes.
+Gere **três rotas realmente diferentes** (`references/12-variacao.md` § 6) e escolha uma: com o usuário presente, mostre as três; sem ninguém, fique com a mais distante do portfólio que ainda serve ao nicho. Antes de codar, revise o plano: se alguma parte sairia igual para qualquer outro cliente do mesmo nicho, troque essa parte e diga o que mudou. Mostre o plano (bloco **Escolhas**, abaixo) e siga; não espere aprovação, a menos que o usuário tenha pedido para aprovar antes.
 
 ### 4. Construção
 
@@ -79,7 +80,7 @@ Antes de codar, revise o plano: se alguma parte sairia igual para qualquer outro
 - **Uma ideia por tela.** Hero: título de até 8 palavras, uma frase de apoio de até 20, uma ou duas ações. Título, frase e ação principal visíveis em 1280x800 e em 390x844 sem rolar.
 - **Mostre, não descreva**: a foto real, o print real, o produto funcionando. Ícone genérico em cartão não substitui prova.
 - Componentes interativos com os estados completos (`references/06-acabamento.md` § Estados).
-- Movimento com propósito, só `transform` e `opacity` (`references/05-motion.md`).
+- Movimento com propósito, só `transform` e `opacity` (`references/05-motion.md`). Recursos nativos atuais (View Transitions, Speculation Rules, animação por rolagem, `@container`) e o orçamento de peso em `references/13-tecnicas-atuais.md`.
 - Celular primeiro: base de `references/07-mobile.md` desde o primeiro componente.
 - Texto escrito para o visitante, sem os vícios de IA de `references/09-texto.md`.
 - Cabeça do documento, SEO técnico, 404, favicon, imagem de compartilhamento: `references/10-fundacoes.md`.
@@ -91,13 +92,15 @@ Antes de codar, revise o plano: se alguma parte sairia igual para qualquer outro
 Nada é entregue sem passar por aqui (detalhes em `references/auditoria.md`):
 
 1. `node <pasta-da-skill>/scripts/lint.mjs <arquivo-ou-pasta>` até **zero FAIL**. Cada WARN é corrigido ou ignorado com motivo registrado (`<!-- site-craft: ignorar SC35 motivo de verdade -->`). Mais de 5 ignorados é sinal de que o código precisa mudar, não o lint.
-2. Olhar renderizado em **1440x900** e **390x844** (print com Playwright, navegador ou artifact), num lote só: corrija tudo o que um olhar mostra antes de olhar de novo.
-3. Checklist visual de `references/anti-slop.md` § Revisão (o que o lint não enxerga).
-4. No máximo **3 rodadas** de correção. Se ainda sobrar FAIL, ele vai para o relatório, nunca escondido.
+2. `node <pasta-da-skill>/scripts/dna.mjs <build> --comparar <PORTFOLIO.md>`: se a distância para algum dos últimos 5 sites ficar abaixo do mínimo, volte ao passo 3 e troque eixos.
+3. Olhar renderizado em **1440x900** e **390x844** (print com Playwright, navegador ou artifact), num lote só: corrija tudo o que um olhar mostra antes de olhar de novo.
+4. Checklist visual de `references/anti-slop.md` § Revisão (o que o lint não enxerga).
+5. No máximo **3 rodadas** de correção. Se ainda sobrar FAIL, ele vai para o relatório, nunca escondido.
 
 ### 6. Fechamento
 
 - Atualize o `DESIGN.md` com as decisões novas (ele é a memória para a próxima página do mesmo site).
+- Acrescente a linha do site ao `PORTFOLIO.md` do estúdio (`dna.mjs --linha` gera a linha pronta).
 - Liste os espaços reservados: onde fica, tamanho, o que deve entrar ali. Diga qual material novo mais melhoraria a página.
 - Lembre do versionamento: commit com mensagem clara e push (e avise quando o push publica em produção, ex.: Vercel).
 
@@ -131,7 +134,8 @@ Mostrado uma vez, depois do passo 3, para o usuário poder redirecionar cedo:
 - **Assinatura** · antes/depois reais do consultório, grandes, na primeira dobra
 - **Seções** · Hero · Tratamentos · Antes e depois · Quem atende · Como chegar · Agendar
 - **Sistema** · fundo marfim frio, tinta grafite azulada, acento verde-água · Fraunces (títulos) + Inter Tight (texto)
-- **Ajustes** · variação 4 · movimento 3 · densidade 4
+- **Ajustes** · variação 7 · movimento 3 · densidade 2
+- **Distância** · hero antes/depois (último site: dividido) · títulos em grotesca condensada (último: serifa) · fundo claro frio (últimos 3: creme) · destaque: comparador arrastável
 - **Clichês evitados** · dente sorridente em ícone, azul-hospital, banco de imagem de sorriso perfeito
 - **Material** · real: fotos do consultório, endereço, convênios · espaços reservados: 2 (fotos da equipe) · ausente: avaliações
 - **Gate** · roda depois do build
@@ -154,6 +158,8 @@ Ao final, atualize a última linha: `Gate · 0 FAIL · 2 WARN ignorados (SC35 he
 | `references/09-texto.md` | Escrever títulos, CTAs, microtexto, erros |
 | `references/10-fundacoes.md` | `<head>`, SEO técnico, OG, 404, favicon, performance, deploy |
 | `references/11-conversao.md` | Negócio local: contato, WhatsApp, formulário, eventos, pixel |
+| `references/12-variacao.md` | Todo site novo: distância do portfólio, arquétipos de hero, estratégias de tipo, fundos, mecânicas, três rotas |
+| `references/13-tecnicas-atuais.md` | Recursos nativos atuais, orçamento de peso, velocidade |
 | `references/anti-slop.md` | Antes de entregar; lista do que denuncia site gerado |
 | `references/auditoria.md` | Verbo auditar e o gate |
 | `references/redesign.md` | Verbos redesenhar e estudar |
@@ -161,6 +167,8 @@ Ao final, atualize a última linha: `Gate · 0 FAIL · 2 WARN ignorados (SC35 he
 | `data/fontes.md` | Pares de fontes curados por sensação |
 | `templates/DESIGN.md` | Memória de design de cada projeto |
 | `templates/tokens.css`, `templates/base.css` | Ponto de partida de todo build |
+| `templates/PORTFOLIO.md` | Registro do DNA dos sites do estúdio |
+| `scripts/dna.mjs` | Extrai o DNA de um build e mede a distância do portfólio |
 
 ## Camadas de marca
 

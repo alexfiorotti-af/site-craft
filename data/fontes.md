@@ -4,6 +4,8 @@ Pares curados, todos com licença aberta (Google Fonts = OFL; Fontshare = uso co
 
 Regras: no máximo 2 famílias (3 com uma em papel único). Carregue só os pesos usados. Defina sempre o fallback.
 
+**Rodízio**: a família de títulos não repete o site anterior do estúdio nem aparece mais de 2 vezes nos últimos 10 (ver o registro de portfólio). Se os últimos sites usaram serifa nos títulos, comece pela seção "Sem serifa nos títulos".
+
 ## Pares por sensação
 
 | Sensação | Títulos | Texto | Bom para | Observação |
@@ -28,6 +30,19 @@ Regras: no máximo 2 famílias (3 com uma em papel único). Carregue só os peso
 | Moderno neutro de serviço | Hanken Grotesk | Hanken Grotesk | limpeza, manutenção, serviços | Personalidade vem da fotografia e da cor |
 | Calor de restaurante | Gloock ou Young Serif | Work Sans | restaurante, açaí, café | |
 | Esportivo contido | Archivo Narrow | Archivo | academia, esportes | Itálico só se a marca já usa |
+
+## Sem serifa nos títulos
+
+| Sensação | Títulos | Texto | Bom para | Observação |
+|---|---|---|---|---|
+| Grotesca larga de autoridade | Archivo (wdth 125, 800) | Archivo (wdth 100) | advocacia, engenharia, indústria | Uma família, largura muda o papel |
+| Condensada editorial | Big Shoulders Display (700) | Instrument Sans | obra, marcenaria, restaurantes | Caixa alta sólida, sem espaçamento extra |
+| Neo-grotesca suíça | Inter Tight (600, −0.03em) | Inter Tight | clínicas modernas, SaaS | Contraste de escala extremo no lugar de outra fonte |
+| Grotesca com quirk | Bricolage Grotesque (opsz 96, 700) | Hanken Grotesk | beleza, pet, educação | Tamanhos grandes |
+| Arredondada séria | Onest (700) | Onest | saúde, psicologia, infantil sem ser infantil | |
+| Técnica com mono | Public Sans (700) + Geist Mono nos números | Public Sans | contabilidade, serviços técnicos | Mono só onde há dado real |
+| Display gráfica | Unbounded (600) com moderação | Figtree | eventos, academia, marca jovem | Só no hero e em títulos curtos |
+| Humanista calorosa | Familjen Grotesk | Familjen Grotesk | serviços locais, limpeza, café | |
 
 ## Usadas demais como voz da marca
 

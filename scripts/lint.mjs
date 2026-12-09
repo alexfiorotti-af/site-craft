@@ -37,6 +37,7 @@ const MARKUP = new Set(['.html', '.htm', '.jsx', '.tsx', '.vue', '.svelte', '.as
 const IGNORAR_PASTAS = new Set(['node_modules', '.git', '.next', '.vercel', '.svelte-kit', '.astro', 'coverage']);
 const raiz = process.cwd();
 const arquivos = [];
+const pesos = { css: 0, js: 0, fontes: 0, nFontes: 0 };
 
 function coletar(p) {
   let st;
@@ -49,6 +50,9 @@ function coletar(p) {
   } else {
     const ext = extname(p).toLowerCase();
     if (ext === '.css' || MARKUP.has(ext)) arquivos.push(resolve(p));
+    if (ext === '.css') pesos.css += st.size;
+    else if (ext === '.js' || ext === '.mjs') { if (!/scripts?[\/\\]|\.config\.|vite|eslint|tailwind/i.test(p)) pesos.js += st.size; }
+    else if (ext === '.woff2' || ext === '.woff' || ext === '.ttf' || ext === '.otf') { pesos.fontes += st.size; pesos.nFontes++; }
   }
 }
 opts.alvos.forEach(coletar);
@@ -352,6 +356,14 @@ if (temInterativo && folhas.length && !temTap) {
   relatar('SC43', 'WARN', '(projeto)', 0, 'sem -webkit-tap-highlight-color', 'html { -webkit-tap-highlight-color: transparent } + :active próprio');
 }
 
+// SC60 — orçamento de peso (projeto)
+if (escopoProjeto) {
+  const kb = (n) => Math.round(n / 1024);
+  if (pesos.css > 45 * 1024) relatar('SC60', 'WARN', '(projeto)', 0, `CSS somado com ${kb(pesos.css)} KB`, 'Até 45 KB (references/13-tecnicas-atuais.md)');
+  if (pesos.js > 30 * 1024) relatar('SC60', 'WARN', '(projeto)', 0, `JavaScript somado com ${kb(pesos.js)} KB`, 'Até 30 KB em site institucional');
+  if (pesos.nFontes > 2 || pesos.fontes > 90 * 1024) relatar('SC60', 'WARN', '(projeto)', 0, `${pesos.nFontes} arquivos de fonte, ${kb(pesos.fontes)} KB`, 'Até 2 arquivos variáveis com subconjunto latino, 90 KB');
+}
+
 // famílias vindas de <link> do Google Fonts
 for (const m of marcacaoToda.matchAll(/fonts\.googleapis\.com\/css2?\?([^"'\s>]+)/g)) {
   for (const f of m[1].matchAll(/family=([^:&]+)/g)) {
@@ -408,6 +420,22 @@ for (const doc of docs) {
       if (faltaOg.length) relatar('SC05', 'WARN', doc.arquivo, 1, `faltam ${faltaOg.join(', ')}`, 'Prévia de compartilhamento 1200x630');
       if (!/<link\b[^>]*rel\s*=\s*["'][^"']*icon[^"']*["']/i.test(t)) relatar('SC06', 'WARN', doc.arquivo, 1, 'sem favicon', 'favicon.svg + .ico + apple-touch-icon');
       if (!/name\s*=\s*["']theme-color["']/i.test(t)) relatar('SC07', 'WARN', doc.arquivo, 1, 'sem theme-color', 'Um por esquema de cor');
+    }
+    // SC60 — orçamento de peso (página)
+    const kb = (n) => Math.round(n / 1024);
+    if (Buffer.byteLength(t) > 80 * 1024) relatar('SC60', 'WARN', doc.arquivo, 1, `HTML com ${kb(Buffer.byteLength(t))} KB`, 'Até 80 KB: SVG repetido vira <use>, dados grandes saem do HTML');
+    // SC61 — imagem do LCP preguiçosa
+    const main = vis.search(/<main\b/i);
+    const trechoMain = vis.slice(main >= 0 ? main : 0);
+    const secs = [...trechoMain.matchAll(/<section\b/gi)];
+    const iniHero = secs.length ? secs[0].index : -1;
+    const fechaHero = iniHero >= 0 ? trechoMain.indexOf('</section>', iniHero) : -1;
+    const fimHero = fechaHero > 0 ? fechaHero : (secs.length > 1 ? secs[1].index : trechoMain.length);
+    const primeira = iniHero >= 0 && iniHero < 3000 ? trechoMain.slice(0, fimHero).match(/<img\b[^>]*>/i) : null;
+    if (primeira) {
+      const posPrimeira = (main >= 0 ? main : 0) + primeira.index;
+      if (/loading\s*=\s*["']?lazy/i.test(primeira[0])) relatar('SC61', 'FAIL', doc.arquivo, L(posPrimeira), 'primeira imagem (provável LCP) com loading="lazy"', 'Tire o lazy e use fetchpriority="high"');
+      else if (!/fetchpriority\s*=\s*["']?high/i.test(primeira[0]) && !/<link\b[^>]*rel\s*=\s*["']?preload[^>]*as\s*=\s*["']?image/i.test(t)) relatar('SC61', 'WARN', doc.arquivo, L(posPrimeira), 'primeira imagem sem fetchpriority="high" nem preload', 'Prioridade alta na imagem do hero');
     }
     const h1s = [...vis.matchAll(/<h1\b/gi)];
     if (h1s.length !== 1) relatar('SC08', 'FAIL', doc.arquivo, h1s[1] ? L(h1s[1].index) : 1, `${h1s.length} <h1> na página`, 'Exatamente um <h1>');

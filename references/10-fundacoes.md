@@ -31,6 +31,9 @@ O que todo site publicado precisa ter, independente do design. Para SEO de conte
 
   <link rel="preload" href="/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
+  <script type="speculationrules">
+  { "prerender": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }
+  </script>                                                              <!-- próxima página quase instantânea -->
 </head>
 ```
 

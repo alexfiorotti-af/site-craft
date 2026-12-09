@@ -14,7 +14,9 @@ Em vez de instalar cinco skills de design que brigam entre si, a site-craft lê 
 - **Tabela de 19 nichos** (limpeza, reforma, odontologia, advocacia, arquitetura, beleza, infoproduto, SaaS…) com seções, prova, clichês a evitar e direção visual.
 - **20 pares de fontes** com licença aberta, por sensação.
 - **`DESIGN.md` por projeto**: a memória de design que faz a página 2 combinar com a página 1.
-- **`lint.mjs`**: 46 verificações automáticas, sem dependências.
+- **Anti-mesmice**: regra da distância entre os sites do mesmo estúdio, 12 arquétipos de hero, 7 estratégias tipográficas, registro de portfólio e o `dna.mjs`, que mede se o site novo está parecido demais com os anteriores.
+- **Velocidade**: orçamento de peso, Speculation Rules, View Transitions e animação por rolagem nativa, sem biblioteca.
+- **`lint.mjs`**: 48 verificações automáticas, sem dependências.
 
 ## Instalação
 
@@ -38,6 +40,10 @@ O gate pode ser rodado à mão:
 node scripts/lint.mjs caminho/do/site            # texto
 node scripts/lint.mjs caminho/do/site --json     # para automação / CI
 node scripts/lint.mjs index.html --etapa hero    # durante a construção do hero
+
+node scripts/dna.mjs dist                                   # DNA do site
+node scripts/dna.mjs dist --comparar PORTFOLIO.md           # distância dos últimos 5 sites
+node scripts/dna.mjs dist --linha --nome site --nicho x     # linha pronta para o registro
 ```
 
 Sai com código 1 quando há FAIL. Para dispensar um WARN, com motivo, no próprio arquivo:
@@ -96,6 +102,8 @@ Sai com código 1 quando há FAIL. Para dispensar um WARN, com motivo, no própr
 | SC49 | WARN | `will-change` fixo em excesso |
 | SC51 | FAIL | `user-select: none` no body |
 | SC52 | FAIL | `outline: none` sem foco visível |
+| SC60 | WARN | orçamento de peso (HTML 80 KB, CSS 45 KB, JS 30 KB, fontes 2 arquivos/90 KB) |
+| SC61 | FAIL/WARN | imagem do hero com `loading="lazy"` / sem `fetchpriority="high"` |
 | SC98 | WARN | dispensa sem motivo |
 | SC99 | FAIL | mais de 5 dispensas |
 
@@ -106,7 +114,8 @@ SKILL.md            roteador: verbos, fluxo, Piso, mapa das referências
 references/         conhecimento por tema, lido sob demanda
 data/               nichos e pares de fontes
 templates/          DESIGN.md, tokens.css, base.css
-scripts/lint.mjs    o gate
+scripts/lint.mjs    o gate de qualidade
+scripts/dna.mjs     o gate de distância (anti-mesmice)
 evals/              briefs fixos e pontuação para medir cada mudança
 SOURCES.md          livro-razão: de onde veio cada ideia, o que entrou e o que não entrou
 NOTICE.md           créditos e licenças das obras estudadas
@@ -118,7 +127,7 @@ Uma vez por mês (ou quando sai novidade grande nas fontes), roda-se o ritual de
 
 ## Créditos
 
-Construída a partir do estudo de impeccable (Paul Bakaus), taste-skill (Leonxlnx), ui-ux-pro-max (Next Level Builder), hallmark (Together AI), awesome-design-md (VoltAgent), ui-skills (ibelick), make-interfaces-feel-better (Jakub Krehel), design-motion-principles (Kyle Zantos), interface-design (Damola Akinleye), skills de Emil Kowalski e frontend-design (Anthropic). Detalhes em `NOTICE.md` e `SOURCES.md`.
+Construída a partir do estudo de claude-plugins-official (Anthropic), skill-design (INEMA), impeccable (Paul Bakaus), taste-skill (Leonxlnx), ui-ux-pro-max (Next Level Builder), hallmark (Together AI), awesome-design-md (VoltAgent), ui-skills (ibelick), make-interfaces-feel-better (Jakub Krehel), design-motion-principles (Kyle Zantos), interface-design (Damola Akinleye), skills de Emil Kowalski e frontend-design (Anthropic). Detalhes em `NOTICE.md` e `SOURCES.md`.
 
 ## Licença
 
@@ -128,4 +137,4 @@ MIT © 2026 Alex Fiorotti · AF Tecnologia e Marketing
 
 ## English summary
 
-**site-craft** is an open-source agent skill for building websites that look designed, not generated. It distills the best open UI/UX skills (impeccable, taste-skill, hallmark, ui-ux-pro-max, Emil Kowalski's and Jakub Krehel's skills, and others) into one flow with five verbs (create, audit, redesign, study, polish), a 15-rule quality floor, a niche table for local businesses and digital products, a per-project `DESIGN.md` memory, and a dependency-free linter (`scripts/lint.mjs`, 46 checks, JSON output, exit code 1 on FAIL). Docs are in Brazilian Portuguese; the skill builds sites in whatever language the client's market needs (US sites are written in American English). Install by cloning into your agent's skills folder. MIT licensed.
+**site-craft** is an open-source agent skill for building websites that look designed, not generated. It distills the best open UI/UX skills (impeccable, taste-skill, hallmark, ui-ux-pro-max, Emil Kowalski's and Jakub Krehel's skills, and others) into one flow with five verbs (create, audit, redesign, study, polish), a 15-rule quality floor, a niche table for local businesses and digital products, a per-project `DESIGN.md` memory, and a dependency-free linter (`scripts/lint.mjs`, 48 checks, JSON output, exit code 1 on FAIL), and a portfolio-distance check (`scripts/dna.mjs`) that stops a studio's sites from all looking alike. Docs are in Brazilian Portuguese; the skill builds sites in whatever language the client's market needs (US sites are written in American English). Install by cloning into your agent's skills folder. MIT licensed.

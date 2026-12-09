@@ -26,6 +26,21 @@ Memória de design deste site. Lida no começo de toda tarefa e atualizada no fi
 - **Clichês proibidos neste projeto**:
 - **Ajustes**: variação _/10 · movimento _/10 · densidade _/10 · motivo:
 
+## DNA e distância
+
+| Eixo | Este site | Site anterior do estúdio |
+|---|---|---|
+| Arquétipo do hero (`12-variacao.md` §2) | | |
+| Estratégia tipográfica (§3) | | |
+| Família de fundo (§4) | | |
+| Mecânica de destaque (§5) | | |
+| Ritmo (seções e onde mora a ação) | | |
+| Assinatura | | |
+
+- Rotas consideradas (3) e por que esta:
+- Concorrentes olhados e o padrão deles:
+- Resultado do `dna.mjs --comparar`:
+
 ## Tokens
 
 ### Cor

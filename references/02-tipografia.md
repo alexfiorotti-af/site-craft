@@ -6,6 +6,7 @@ A tipografia carrega a personalidade da página. Quase sempre é o eixo que mais
 
 - **Uma ou duas famílias.** Duas só quando forem claramente diferentes (uma serifada de display + uma sem serifa de texto, por exemplo). Três é o teto absoluto, com a terceira num papel só (números, código).
 - **Fuja do padrão de sempre** como voz da marca: Inter, Roboto, Poppins, Montserrat, Open Sans e Lato servem como texto de interface, mas não dão identidade sozinhas. Se usar uma delas no texto, a personalidade vem da fonte de títulos.
+- **Serifa nos títulos + sem serifa no texto não é a única estratégia.** Veja as sete estratégias em `12-variacao.md` § 3 e não repita a do site anterior do estúdio.
 - A fonte vem do nicho e do material (`data/fontes.md` tem pares por sensação). Escritório de advocacia pede autoridade e leitura longa; obra e reforma pedem robustez; beleza pede refinamento sem cursiva clichê.
 - Toda fonte por token: `--font-display`, `--font-text` (e `--font-mono` se houver código ou números técnicos).
 - Carregue só os pesos usados, com `font-display: swap` e fallback de métrica próxima (`size-adjust`, ou o fallback de sistema mais parecido) para não pular o layout.

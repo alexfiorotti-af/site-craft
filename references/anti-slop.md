@@ -31,6 +31,19 @@ Todos podem ser a escolha certa quando o **brief pede** aquele visual. O problem
 | Visual creme + serifa + terracota sem pedido | — | direção do nicho |
 | Fundo quase preto + acento neon sem relação com a marca | — | direção do nicho |
 
+## Portfólio (sites do mesmo estúdio parecidos entre si)
+
+Um site pode passar em tudo acima e ainda ser igual aos anteriores do estúdio. Sinais e o que fazer em `12-variacao.md`; medição com `scripts/dna.mjs --comparar`.
+
+| Sinal | Em vez disso |
+|---|---|
+| Hero sempre dividido (texto à esquerda, foto à direita) | um dos 12 arquétipos, diferente do site anterior |
+| Sempre serifa nos títulos + sem serifa no texto | uma das 7 estratégias tipográficas |
+| Fundo creme/bege em todo cliente | outra família de fundo |
+| Ajustes sempre no meio (4–5 · 3 · 4) | pelo menos um ajuste num extremo |
+| Mesma sequência de seções em todo site | ritmo próprio; juntar, reordenar, trocar a mecânica |
+| Retrato do profissional como assinatura em todo site de saúde | assinatura vinda de outro material (o espaço, o resultado, a ferramenta) |
+
 ## Código
 
 | Sinal | Código |

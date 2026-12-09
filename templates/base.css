@@ -123,7 +123,14 @@ button, [role="button"] { user-select: none; -webkit-user-select: none; cursor: 
   transition: opacity 500ms var(--ease-out), transform 600ms var(--ease-out);
 }
 
+/* Navegação entre páginas com transição nativa (sem JS) */
+@view-transition { navigation: auto; }
+
+/* Seções longas abaixo da dobra só renderizam quando chegam perto */
+.sec-lazy { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
 @media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

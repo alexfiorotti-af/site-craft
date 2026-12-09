@@ -13,9 +13,10 @@ Ficam em `briefs.md`. Não mude os textos entre rodadas: a comparação só vale
 3. Rode o lint: `node scripts/lint.mjs evals/rodadas/AAAA-MM-DD/<brief>/ --json > lint.json`.
 4. Tire prints em 1440 e 390 (`references/auditoria.md` § Como tirar prints).
 5. Pontue com a tabela abaixo.
-6. Compare com a rodada anterior. Se a soma caiu em algum brief, a mudança volta ou é ajustada.
+6. Rode `node scripts/dna.mjs <saida> --comparar <PORTFOLIO.md>` com os outros briefs da mesma rodada no registro: os 5 resultados também não podem ficar parecidos entre si.
+7. Compare com a rodada anterior. Se a soma caiu em algum brief, a mudança volta ou é ajustada.
 
-## Pontuação (0 a 2 por critério, máximo 24)
+## Pontuação (0 a 2 por critério, máximo 28)
 
 | # | Critério | 0 | 1 | 2 |
 |---|---|---|---|---|
@@ -31,5 +32,7 @@ Ficam em `briefs.md`. Não mude os textos entre rodadas: a comparação só vale
 | 10 | Movimento | gratuito ou ausente em toque | correto mas genérico | com propósito, curvas e durações certas |
 | 11 | Acessibilidade | sem foco, sem rótulos | parcial | teclado, rótulos, contraste ok |
 | 12 | Conversão / fundações | faltam canais ou head | parcial | canais, formulário, head, OG completos |
+| 13 | Distância do portfólio | `dna.mjs` FAIL | OK, mas igual em 3 eixos a algum site | OK e diferente do anterior em hero, tipo e fundo |
+| 14 | Velocidade | SC60/SC61 com FAIL ou LCP > 2.5s | dentro do orçamento | dentro do orçamento + speculation rules / view transitions |
 
 Registre o resultado em `evals/historico.md` (data, versão da skill, nota por brief, observações).

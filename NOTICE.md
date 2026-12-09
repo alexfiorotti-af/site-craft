@@ -17,6 +17,9 @@ Ela foi escrita a partir do estudo das obras abaixo. Nenhum arquivo dessas obras
 | interface-design | Damola Akinleye | MIT, Copyright (c) 2026 Damola Akinleye |
 | skills (emil-design-eng, mobile-native) | Emil Kowalski | MIT, Copyright (c) 2026 Emil Kowalski |
 | skills (frontend-design) | Anthropic | Apache License 2.0 |
+| claude-plugins-official (playground) | Anthropic | Apache License 2.0 |
+| skill-design (curso-catálogo) | Nei Maldaner / INEMA TDS | MIT, Copyright (c) 2025-2026 Nei Maldaner / INEMA TDS |
+| skills-ia (só ideia, nenhum texto) | Tiago (tiagopgr) | MIT declarado no README |
 
 Os valores de curva de animação em `templates/tokens.css` (`--ease-out`, `--ease-in-out`, `--ease-drawer`) seguem os publicados por Emil Kowalski (o último, originalmente do Ionic Framework).
 
